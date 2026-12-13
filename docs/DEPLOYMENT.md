@@ -7,7 +7,7 @@ needed. Supporter editions are separate from listening and anonymous voting.
 ## A. Embed the existing broadcast
 
 1. Clone this repository and check out the exact reviewed product commit or
-   published release tag. Keep all three runtime modules and their relative
+   published release tag. Keep all four runtime modules and their relative
    paths. Do not use a moving CDN `main` URL in a production embed.
 2. Run `npm test` and `npm run verify` with Node 22 or later. No dependency
    installation is required.
@@ -37,6 +37,11 @@ needed. Supporter editions are separate from listening and anonymous voting.
 HTTPS is required outside loopback development. External stations keep their own
 stream/CORS/codec availability; the widget cannot guarantee third-party uptime.
 There are no keys, credentials, build steps or wallet connections in this path.
+The selected public HLS broadcast includes the producer's gong gaps and plays
+whole songs without per-song source replacement. Browsers without native
+timestamped HLS load the worker's HLS SDK after Play. Copy
+`js/radio-broadcast.mjs` with the other modules; never replace its bounded
+gong-only catch-up with a seek into music.
 Media is decoded by the browser, not transcoded by this widget. Native codec
 support is required: MP3 playback was verified in the integrated browser, while
 that runtime rejected a valid AAC/M4A even in an independent, fully downloaded

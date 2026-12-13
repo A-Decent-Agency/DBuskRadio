@@ -28,8 +28,8 @@ actual reviewed release tag or full commit rather than tracking a moving branch.
 
 Open `http://localhost:8080/` for the styled product demo, or
 `http://localhost:8080/widget.html` for the minimal embedding example.
-The styled root uses only host CSS variables and shadow parts; the reusable
-widget and Canopy's original compact renderer are unchanged.
+The styled root uses only host CSS variables and shadow parts; it shares the
+reusable widget engine while preserving Canopy's original compact renderer.
 Static HTTP is necessary for ES modules;
 `file:` pages are not supported. A network/CORS error is reported, not silently
 replaced with mock music. Local playback can use public reads; local **votes**
