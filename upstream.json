@@ -5,8 +5,18 @@
   "branch": "main",
   "issue": "https://github.com/TheJollyLaMa/DecentBusking/issues/247",
   "status": "Reviewed playlist continuity and seamless handoff fixes, merged in Busking PR287",
+  "adaptations": [
+    {
+      "commit": "ec323e693b03f418b35463ec90252862cf55c29a",
+      "files": ["widget.js", "widget/radio-widget.js", "js/radio-broadcast.mjs", "test/radio-widget.test.mjs"],
+      "purpose": "Play the selected continuous broadcast with shared main-radio gong-boundary timing; preserve active audio through control failures."
+    }
+  ],
   "sourceFiles": {
-    "widget.html": "upstream/widget.html"
+    "widget.html": "upstream/widget.html",
+    "widget.js": "upstream/widget.js",
+    "widget/radio-widget.js": "upstream/radio-widget.js",
+    "test/radio-widget.test.mjs": "upstream/radio-widget.test.mjs"
   },
   "files": [
     "widget.js",

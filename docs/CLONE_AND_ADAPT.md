@@ -4,14 +4,16 @@ Reuse the existing [DBuskRadio repository](https://github.com/A-Decent-Agency/DB
 not a duplicate product or supporter token. Need: an independently embeddable,
 customizable radio with explicit playback consent and teardown.
 The receiving closure is `widget.js` → `widget/radio-widget.js`
-(`mount`) → `js/radio-client.mjs`; `upstream.json` pins DecentBusking
-`948289670ed43678ea0dcaeafd8ea487bd78a2b0`. Reuse/adapt the existing product,
+(`mount`) → `js/radio-client.mjs` + `js/radio-broadcast.mjs`; `upstream.json`
+preserves the original DecentBusking freeze
+`948289670ed43678ea0dcaeafd8ea487bd78a2b0` and records later adaptations.
+Reuse/adapt the existing product,
 not a new shared player or copied website.
 
 ## Clone and customize
 
 Follow [clone/preview and the mount example](../README.md#clone-and-try).
-Static preview needs no install/build. Preserve all three relative modules.
+Static preview needs no install/build. Preserve all four relative modules.
 Use `theme`, `compact`, station options, `--dbusk-*` tokens, shadow parts or
 the documented host-owned renderer; keep accessible controls and failure states.
 Call the returned `destroy()` on route disposal. Mount never autoplays or
