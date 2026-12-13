@@ -37,10 +37,11 @@ require the operator to allow the exact local origin in the radio worker.
 
 ## Embed
 
-Copy the complete three-module closure, preserving relative paths:
+Copy the complete module closure, preserving relative paths:
 
 ```text
 widget.js → widget/radio-widget.js → js/radio-client.mjs
+                                → js/radio-broadcast.mjs
 ```
 
 ```html
@@ -116,6 +117,31 @@ Radio voting remains anonymous: the host session display is not wallet
 authentication and wallet-bound votes are not claimed.
 
 ## Radio behavior and origin configuration
+
+When the worker selects its public HLS broadcast, the widget plays that same
+continuous stream as the main radio: complete songs, producer gong gaps and
+adverts. It does not reconstruct the show from separately polled recordings.
+The browser loads the worker's HLS SDK only after Play when native timestamped
+HLS is unavailable. No package install, wallet request or live-room seat is
+needed. Unavailable selected broadcasts show an error rather than silently
+switching to individual files.
+
+The timing helpers are shared with DecentBusking's main radio. Playback stays
+at normal speed; catch-up is allowed only inside a gong with a known end, never
+inside music. Titles and vote eligibility follow the audible HLS program,
+not the newer song at the producer. A temporary control-fetch failure preserves
+already-playing audio and disables voting until the state reconnects.
+Operators who deliberately select direct playback retain the per-recording
+preload/handoff path; producer gong audio is part of the HLS broadcast.
+
+The original extraction bytes remain archived under `upstream/` and checked by
+`upstream.json`; the current player is an adaptation, not the original freeze.
+The broadcast update copies DecentBusking
+[`ec323e693b03f418b35463ec90252862cf55c29a`](https://github.com/TheJollyLaMa/DecentBusking/commit/ec323e693b03f418b35463ec90252862cf55c29a),
+specifically `widget/radio-widget.js` and `js/radio-broadcast.mjs`.
+Unlike the full site's live listener, this portable subset never requests a
+live-room seat or a telemetry grant. Its focused tests cover song/gong
+continuity, bounded catch-up, stale vote prevention, retry and cancellation.
 
 DBusk uses the same `GET /api/radio`, `GET /api/radio/history`,
 `GET /api/radio/media?cid=…` and `POST /api/radio/vote` protocol as the source
